@@ -1,12 +1,12 @@
-/* public/css/app.css - Thème Street Rouge Sang */
+/* public/css/app.css - Thème CourtSync Clean & Minimaliste */
 :root {
-    --bg-color: #121212;
-    --surface-color: #1e1e1e;
-    --text-main: #e0e0e0;
-    --text-muted: #9e9e9e;
-    --accent-red: #8a0303;
-    --accent-hover: #b30404;
-    --border-color: #333333;
+    --bg-color: #f3f4f6; /* Gris très clair pour le fond global */
+    --surface-color: #ffffff; /* Blanc pur pour les cartes et formulaires */
+    --text-main: #111827; /* Gris anthracite presque noir pour le contraste */
+    --text-muted: #6b7280; /* Gris moyen pour le texte secondaire */
+    --accent-red: #dc2626; /* Rouge sportif, plus éclatant sur fond clair */
+    --accent-hover: #991b1b; /* Rouge sombre au survol */
+    --border-color: #e5e7eb; /* Bordures discrètes pour structurer */
 }
 
 body {
@@ -18,30 +18,124 @@ body {
     padding: 0;
 }
 
+/* Header & Positionnement */
 header {
     background-color: var(--surface-color);
     padding: 1rem 2rem;
-    border-bottom: 2px solid var(--accent-red);
+    border-bottom: 1px solid var(--border-color);
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between; /* Envoie le logo à gauche et le reste à droite */
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Le Logo CourtSync */
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    color: var(--text-main); /* Court en noir/anthracite */
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--accent-red); /* Sync en rouge */
+}
+
+.logo:hover {
+    opacity: 0.9;
+}
+
+/* Le conteneur à droite */
+.nav-container {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-container a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.nav-container a:hover, .nav-container a.active {
+    color: var(--accent-red);
+}
+
+/* Bouton d'administration */
+.btn-admin {
+    background-color: #8a0303;
+    color: white !important;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 0.9rem !important;
+}
+
+.btn-admin:hover {
+    background-color: #b30404;
+}
+
+/* Bouton Inscription */
+.btn-register {
+    color: white !important;
+    background-color: var(--accent-red);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+}
+
+.btn-register:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Bouton Déconnexion */
+.btn-logout {
+    background: transparent;
+    border: 1px solid var(--accent-red);
+    color: var(--accent-red);
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-logout:hover {
+    background-color: var(--accent-red);
+    color: white;
+}
+
+/* Sélecteur de langue */
+.lang-selector {
+    display: flex;
+    align-items: center;
+    border-left: 1px solid var(--border-color);
+    padding-left: 1rem;
 }
 
 main {
     max-width: 1200px;
-    margin: 2rem auto;
-    padding: 0 1rem;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
 }
 
 h1, h2, h3 {
     text-transform: uppercase;
     letter-spacing: 1px;
+    font-weight: 800;
+    margin-top: 0;
 }
 
 a {
     color: var(--accent-red);
     text-decoration: none;
     font-weight: bold;
-    transition: color 0.2s;
+    transition: color 0.2s ease;
 }
 
 a:hover {
@@ -51,29 +145,32 @@ a:hover {
 /* Formulaires et Recherche */
 form, .search-container {
     background: var(--surface-color);
-    padding: 1.5rem;
-    border-radius: 4px;
+    padding: 2rem;
+    border-radius: 6px;
     border: 1px solid var(--border-color);
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
 }
 
-form div { margin-bottom: 1rem; }
+form div { margin-bottom: 1.25rem; }
 
 label {
     display: block;
     margin-bottom: 0.5rem;
-    font-weight: bold;
+    font-weight: 600;
     color: var(--text-muted);
+    font-size: 0.9rem;
+    text-transform: uppercase;
 }
 
-input[type="text"], input[type="search"], select, input[type="file"] {
+input[type="text"], input[type="search"], select, input[type="file"], input[type="email"], input[type="password"] {
     width: 100%;
-    padding: 0.75rem;
+    padding: 0.75rem 1rem;
     background-color: var(--bg-color);
     border: 1px solid var(--border-color);
     color: var(--text-main);
-    border-radius: 2px;
+    border-radius: 4px;
     box-sizing: border-box;
+    transition: border-color 0.2s;
 }
 
 input:focus, select:focus {
@@ -83,28 +180,30 @@ input:focus, select:focus {
 
 button {
     background-color: var(--accent-red);
-    color: white;
+    color: #ffffff;
     border: none;
     padding: 0.75rem 1.5rem;
     font-weight: bold;
     text-transform: uppercase;
+    letter-spacing: 0.5px;
     cursor: pointer;
-    transition: background 0.2s;
-    border-radius: 2px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    border-radius: 4px;
 }
 
 button:hover {
     background-color: var(--accent-hover);
+    transform: translateY(-1px);
 }
 
-/* Bouton poubelle spécifique */
+/* Boutons secondaires et d'action */
 button[style*="color: red"] {
-    background-color: transparent !important;
+    background: transparent !important;
     border: 1px solid var(--accent-red) !important;
     color: var(--accent-red) !important;
 }
 button[style*="color: red"]:hover {
-    background-color: var(--accent-red) !important;
+    background: var(--accent-red) !important;
     color: white !important;
 }
 
@@ -125,29 +224,40 @@ button[style*="color: red"]:hover {
 article {
     background-color: var(--surface-color);
     padding: 1.5rem;
+    border: 1px solid var(--border-color);
     border-left: 4px solid var(--accent-red);
-    border-radius: 2px;
+    border-radius: 6px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-article h2 { margin-top: 0; }
-article p { margin-bottom: 0; color: var(--text-muted); }
+article:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-red);
+}
+
+article p { 
+    margin-bottom: 0; 
+    color: var(--text-muted);
+}
 
 /* Recherche asynchrone résultats */
 #search-results {
     list-style: none;
     padding: 0;
     margin-top: 0.5rem;
+    border-radius: 4px;
+    overflow: hidden;
 }
 
 #search-results li {
     background: var(--surface-color);
     border: 1px solid var(--border-color);
-    margin-bottom: 0.25rem;
+    margin-bottom: 2px;
 }
 
 #search-results a {
     display: block;
-    padding: 0.75rem;
+    padding: 0.75rem 1rem;
     color: var(--text-main);
     font-weight: normal;
 }
@@ -162,10 +272,10 @@ img {
     max-width: 100%;
     height: auto;
     border: 1px solid var(--border-color);
-    border-radius: 2px;
+    border-radius: 4px;
 }
 
-/* Correction de la pagination Laravel */
+/* Navigation & Pagination */
 nav[role="navigation"] svg {
     width: 20px;
     height: 20px;
@@ -175,22 +285,24 @@ nav[role="navigation"] svg {
 nav[role="navigation"] a, nav[role="navigation"] span {
     display: inline-flex;
     align-items: center;
-    padding: 8px 12px;
+    padding: 8px 14px;
     background: var(--surface-color);
     border: 1px solid var(--border-color);
     color: var(--text-main);
-    border-radius: 2px;
+    border-radius: 4px;
     text-decoration: none;
     margin: 0 2px;
+    transition: all 0.2s ease;
 }
 
 nav[role="navigation"] a:hover {
     background: var(--accent-red);
+    border-color: var(--accent-red);
     color: white;
 }
 
 nav[role="navigation"] > div {
-    margin-top: 20px;
+    margin-top: 2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;

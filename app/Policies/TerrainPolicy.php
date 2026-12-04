@@ -36,10 +36,10 @@ class TerrainPolicy
      * Determine whether the user can update the model.
      */
         public function update(User $user, Terrain $terrain): bool
-{
-    // Autorisé SI c'est le propriétaire OU SI c'est un administrateur
-    return $terrain->user_id === $user->id || $user->role === User::ROLE_ADMIN;
-}
+    {
+        // Autorisé SI c'est le propriétaire OU SI c'est un administrateur
+        return $terrain->user_id === $user->id || $user->role === User::ROLE_ADMIN;
+    }
 
     public function delete(User $user, Terrain $terrain): bool
     {
