@@ -213,3 +213,35 @@ Dernière exécution locale : 83 tests réussis, 344 assertions.
 
 Commande :
 `docker compose exec app php artisan test`
+
+
+
+## Chapitre 12 — Interface Vue
+
+La SPA est accessible à l’adresse http://localhost:8080/app.
+
+Fonctionnalités :
+- Liste des terrains provenant de l’API, avec pagination.
+- Détail d’un terrain avec navigation Vue Router.
+- Affichage du chargement, des erreurs et d’une liste vide.
+- Pages pour un terrain inexistant et une adresse inconnue.
+- Reconnaissance du compte connecté grâce à la session Laravel et Sanctum.
+- Accès direct aux pages et actualisation du navigateur.
+- Compilation du frontend dans GitHub Actions avant les vérifications PHP.
+
+### Démarrer et compiler
+
+```bash
+docker compose up -d app
+docker compose run --rm node npm ci
+docker compose run --rm node npm run build
+```
+
+### Exécuter les tests Laravel
+
+```bash
+docker compose exec app php artisan test
+```
+
+Les pages Blade restent accessibles. Les formulaires Vue du bonus
+ne sont pas inclus.
