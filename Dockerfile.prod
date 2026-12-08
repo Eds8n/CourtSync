@@ -1,0 +1,58 @@
+FROM node:24-alpine AS frontend
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run build
+
+
+FROM php:8.2-apache AS production
+
+ENV APP_ENV=production
+ENV APP_DEBUG=false
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        git \
+        unzip \
+        libonig-dev \
+        libsqlite3-dev \
+        libpng-dev \
+        libjpeg62-turbo-dev \
+        libwebp-dev \
+    && docker-php-ext-configure gd --with-jpeg --with-webp \
+    && docker-php-ext-install pdo_mysql pdo_sqlite mbstring gd \
+    && a2enmod rewrite \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+
+COPY . .
+COPY docker/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
+
+RUN mkdir -p storage/framework/cache/data \
+        storage/framework/sessions \
+        storage/framework/views \
+        storage/logs \
+        bootstrap/cache \
+    && composer install \
+        --no-dev \
+        --no-interaction \
+        --prefer-dist \
+        --optimize-autoloader \
+    && chown -R www-data:www-data storage bootstrap/cache
+
+COPY --from=frontend /app/public/build ./public/build
+
+RUN sed -i 's/\r$//' docker/entrypoint-prod.sh \
+    && chmod +x docker/entrypoint-prod.sh
+
+EXPOSE 80
+
+CMD ["./docker/entrypoint-prod.sh"]
