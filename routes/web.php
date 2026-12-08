@@ -78,3 +78,7 @@ Route::post('/deconnexion', [AuthController::class, 'logout'])
 Route::get('/compte', [CompteController::class, 'show'])
     ->middleware('auth')
     ->name('account.show');
+
+Route::view('/app/{path?}', 'spa')
+    ->where('path', '.*')
+    ->name('spa');

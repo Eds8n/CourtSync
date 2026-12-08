@@ -175,3 +175,73 @@ Le workflow `.github/workflows/ci.yml` est configuré pour chaque push et chaque
 4. Exécuter la suite de tests.
 
 Le résultat distant doit être vérifié dans l'onglet **Actions** du dépôt après le push.
+
+
+
+## Chapitre 11 — API
+
+L’API utilise Laravel Sanctum avec des jetons Bearer valables 24 heures.
+Les lectures sont publiques. Les écritures nécessitent un compte administrateur.
+
+| Méthode | Route | Résultat attendu |
+| --- | --- | --- |
+| POST | /api/connexion | 200 avec jeton |
+| GET | /api/terrains | 200 avec pagination |
+| GET | /api/terrains/{id} | 200 ou 404 |
+| POST | /api/terrains | 201 |
+| PUT | /api/terrains/{id} | 200 |
+| DELETE | /api/terrains/{id} | 204 |
+| POST sans jeton | /api/terrains | 401 |
+
+Les écritures peuvent également retourner 403 si la permission manque
+ou 422 si les données sont invalides.
+
+### Collection Postman
+
+Importer `testpostman/CourtSync.postman_collection.json`.
+
+Configurer localement les variables `email`, `password` et `token`.
+Obtenir le jeton avec la requête de connexion et utiliser sa valeur
+dans `token`. Utiliser l'identifiant retourné par la création pour
+consulter, modifier et supprimer le terrain de démonstration.
+
+Aucun mot de passe ni jeton réel n’est inclus dans la collection.
+
+### Tests
+
+Dernière exécution locale : 83 tests réussis, 344 assertions.
+
+Commande :
+`docker compose exec app php artisan test`
+
+
+
+## Chapitre 12 — Interface Vue
+
+La SPA est accessible à l’adresse http://localhost:8080/app.
+
+Fonctionnalités :
+- Liste des terrains provenant de l’API, avec pagination.
+- Détail d’un terrain avec navigation Vue Router.
+- Affichage du chargement, des erreurs et d’une liste vide.
+- Pages pour un terrain inexistant et une adresse inconnue.
+- Reconnaissance du compte connecté grâce à la session Laravel et Sanctum.
+- Accès direct aux pages et actualisation du navigateur.
+- Compilation du frontend dans GitHub Actions avant les vérifications PHP.
+
+### Démarrer et compiler
+
+```bash
+docker compose up -d app
+docker compose run --rm node npm ci
+docker compose run --rm node npm run build
+```
+
+### Exécuter les tests Laravel
+
+```bash
+docker compose exec app php artisan test
+```
+
+Les pages Blade restent accessibles. Les formulaires Vue du bonus
+ne sont pas inclus.

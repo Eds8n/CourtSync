@@ -1,0 +1,169 @@
+body {
+    margin: 0;
+    background: #101114;
+    color: #f3f4f6;
+    font-family: Arial, sans-serif;
+}
+
+.courtsync-spa {
+    min-height: 100vh;
+}
+
+.spa-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px max(24px, calc((100vw - 1140px) / 2));
+    border-bottom: 1px solid #303139;
+    background: #191a20;
+}
+
+.spa-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.spa-brand {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ff6868;
+}
+
+.spa-main {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 42px 24px;
+}
+
+.courtsync-spa h1 {
+    margin: 12px 0 28px;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800;
+}
+
+.courtsync-spa h2 {
+    margin: 12px 0;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.courtsync-spa a {
+    text-decoration: none;
+}
+
+.courtsync-spa a:hover {
+    color: #ff8585;
+    text-decoration: underline;
+}
+
+.spa-eyebrow,
+.spa-total {
+    color: #b9bdc9;
+}
+
+.spa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 24px;
+}
+
+.spa-card {
+    overflow: hidden;
+    border: 1px solid #343640;
+    border-radius: 14px;
+    background: #1b1d24;
+}
+
+.spa-card-image,
+.spa-placeholder {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.spa-placeholder {
+    display: grid;
+    place-items: center;
+    background: #252833;
+    color: #b9bdc9;
+}
+
+.spa-card-content {
+    padding: 22px;
+}
+
+.spa-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #43252c;
+    color: #ffb1b1;
+    font-size: 14px;
+}
+
+.spa-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 32px;
+}
+
+.courtsync-spa button {
+    padding: 10px 18px;
+    border: 1px solid #ff6868;
+    border-radius: 8px;
+    background: #ff6868;
+    color: #181014;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.courtsync-spa button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.courtsync-spa :focus-visible {
+    outline: 3px solid #f8d277;
+    outline-offset: 4px;
+}
+
+.spa-message {
+    padding: 28px;
+    border: 1px solid #454752;
+    border-radius: 12px;
+    background: #1b1d24;
+}
+
+.spa-message button {
+    margin-top: 16px;
+}
+
+.spa-back {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #ffb1b1;
+}
+
+.spa-detail > p {
+    margin-bottom: 18px;
+}
+
+.spa-detail-image {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+    margin: 24px 0;
+    border-radius: 12px;
+}
+
+.spa-total {
+    margin-top: 24px;
+    text-align: center;
+}

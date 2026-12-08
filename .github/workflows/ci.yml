@@ -15,6 +15,14 @@ jobs:
       - name: Recuperer le code
         uses: actions/checkout@v4
 
+      - name: Compiler le frontend Vue
+        run: |
+          docker run --rm \
+            -v "$PWD:/workspace" \
+            -w /workspace \
+            node:24-alpine \
+            sh -c 'npm ci && npm run build'
+
       - name: Construire l'image du commit
         run: docker build --pull -t app-php:${{ github.sha }} .
 

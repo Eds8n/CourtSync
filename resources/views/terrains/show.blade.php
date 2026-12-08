@@ -13,7 +13,7 @@
     <p><strong>Adresse :</strong> {{ $terrain->adresse }}</p>
 
     @if($terrain->image_path)
-        <img src="{{ asset('storage/' . $terrain->image_path) }}" alt="Image de {{ $terrain->nom }}" style="max-width: 100%; height: auto;">
+        <img src="{{ Storage::disk('public')->url($terrain->image_path) }}" alt="Image de {{ $terrain->nom }}" style="max-width: 100%; height: auto;">
     @endif
 
     <div style="margin-top: 20px;">
